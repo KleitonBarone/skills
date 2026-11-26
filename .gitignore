@@ -2,3 +2,6 @@
 Thumbs.db
 Desktop.ini
 *.tmp
+
+# Claude Code's built-in skills (lives here via the ~/.claude/skills junction)
+skills/synced/

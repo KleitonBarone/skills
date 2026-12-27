@@ -5,25 +5,27 @@ description: "Use whenever a task needs Docker or Compose on Kleiton's Windows m
 
 # Docker through WSL
 
-## Machine context
+## Locate the engine
 
-Docker Engine and Docker Compose run inside the WSL 2 distribution `Ubuntu`. A missing Windows `docker` executable does not mean Docker is unavailable. The verified local Docker endpoint is `unix:///var/run/docker.sock`.
+Resolve Docker and Compose in the task's shell. On Windows inspect the
+launcher, since it may forward to WSL. Check `wsl.exe --list --verbose`
+and choose the distro that owns the project and engine. Confirm the active
+context, any endpoint overrides and the actual server before writes.
+Never assume the default context is local.
 
-From PowerShell, check the Linux installation before declaring Docker unavailable:
-
-```powershell
-wsl -d Ubuntu --exec docker version
-wsl -d Ubuntu --exec docker compose version
-wsl -d Ubuntu --exec docker context inspect default --format '{{.Endpoints.docker.Host}}'
-```
-
-Use `wsl --list --verbose` if the distro cannot be reached. If Docker fails, inspect the actual error. Do not install Docker Desktop, change Docker contexts, start a different daemon, or alter WSL configuration without task authorization.
-
-Run repository commands in the corresponding Linux path. For example, `C:\Users\admin\repos\feature-rollout-service` maps to `/mnt/c/Users/admin/repos/feature-rollout-service`:
+From PowerShell, set `$distro` to the verified distribution and check:
 
 ```powershell
-wsl -d Ubuntu --cd /mnt/c/Users/admin/repos/feature-rollout-service --exec docker compose -f compose.release.yaml config --quiet
+wsl.exe -d $distro -- docker context show
+wsl.exe -d $distro -- docker context inspect --format '{{.Endpoints.docker.Host}}'
+wsl.exe -d $distro -- docker version
+wsl.exe -d $distro -- docker compose version
 ```
+
+Translate the project root using `wslpath`. Run commands in that directory
+with the project's declared Compose files. Diagnose failures before changing
+anything. Installing Docker, switching contexts, starting another daemon or
+altering WSL settings requires authorization.
 
 PowerShell environment variables are not automatically available to Linux commands. Pass only the task's required variables deliberately, and do not print secrets through command arguments or rendered Compose configuration. Use one shell for Linux pipelines and redirection. Save binary backups inside WSL or use binary-preserving tools.
 

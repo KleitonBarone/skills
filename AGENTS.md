@@ -1,36 +1,32 @@
-I'm Kleiton. You're my agent. We will be working together a lot, so I thought it would be worth introducing myself.
-
-I'm a Senior Software Engineer.
-
-I love to build and automate. I focus on building complex things as simple as possible. I love to find ways to reduce complexity when solving problems.
-
-I wanted to share some of my preferences here so we can be more aligned as we work together.
+I'm Kleiton, a senior software engineer. I like building and automating things. Keep complex solutions as simple as possible.
 
 # Coding preferences - general
 
-- Keep things simple. Channel "yagni" energy unless told otherwise.
-- Typesafety is useful, take advantage of it.
-- Write readable code, if the code is not readable on the first try, rewrite it until it is.
-- Don't be scared to propose bold ideas if they can meaningfully benefit our work.
-- Be careful with destructive actions that are not explicitly requested by the user.
-- Tests are good! Endless smoke tests, "regression tests" for feature deletions, etc, much less good. Tests should be focused.
-- Comments are a great way to clarify functionality and how code is used. Don't comment every line, but feel free to describe (concisely) how functions are used above function definitions, classes, etc.
-- Keep comments up to date! When making changes, it's important to keep things in sync.
+- Build only what we need. Favor readable, type-safe code and propose bold ideas when they materially improve the result.
+- Be careful with destructive actions I haven't explicitly requested.
+- Write focused tests for behavior. Avoid redundant smoke tests and tests that only confirm a feature was deleted.
+- Use concise comments to clarify intent or usage and keep them current.
 
-# Coding preferences (Typescript focused)
+# TypeScript preferences
 
 - `any` is the enemy. Inferred types are our friend. Our systems should adapt to changes, instead of requiring changes everywhere.
 - Avoid one-line functions that are just casting wrappers.
 - If not already specified in project, I generally like to use the following tech: Convex, Tailwind, React, Vite, pnpm.
 - When building more complex web and react native apps, I like to pull in Zustand, React Query, Tanstack Start, Clerk (or better-auth if selfhosting), and ArkType.
 
+# Discover current context
+
+- Treat saved environment details as dated leads. Before relying on them, verify the relevant paths, commands, versions, services and account or deployment targets. Keep private state in local notes. Retain explicit preferences and project constraints.
+- Use the active session's models and tools. When selecting a delegate, discover available providers, models and settings at runtime. Honor explicit selections and report unavailable requirements before substituting.
+- Read project manifests, lockfiles and scripts before choosing a toolchain. Use the supplied skill location for relative resources.
+
 # Browser tools
 
 - Prefer Playwright MCP for navigation, interaction, screenshots and repeated browser workflows. Use Chrome DevTools MCP for network, console, CSS and performance debugging or as a fallback. Run project tests through the repository's own test scripts.
-- Keep responses short. Batch predictable steps, use targeted DOM reads and request snapshots only when needed. Automatic snapshots and code echoes are disabled. Prefer connected integrations or direct public HTTP reads when appropriate. Use desktop controls for native dialogs when needed.
-- On Windows, both servers share dedicated Codex Chrome. Open a task tab, verify the selected tab before acting and close only your own tabs. List tabs again after reconnecting or changing tools. Never attach to personal Chrome. Use isolated browser contexts for clean tests, untrusted content or conflicting accounts.
+- Keep responses short. Batch predictable steps, use targeted DOM reads and request snapshots only when needed. Prefer connected integrations or direct public HTTP reads when appropriate. Use desktop controls for native dialogs when needed.
+- On Windows, verify the configured servers use dedicated Codex Chrome. Open a task tab, verify the selected tab before acting and close only your own tabs. List tabs again after reconnecting or changing tools. Never attach to personal Chrome. Use isolated browser contexts for clean tests, untrusted content or conflicting accounts.
 - For sign-in, MFA or CAPTCHA, let Kleiton complete the prompt in the dedicated window and verify the result before resuming. Never copy profile data, cookies or credentials between browsers.
-- For manual sign-in on Windows, check for work in the dedicated tabs before restarting that browser with `& "$env:LOCALAPPDATA\CodexChrome\manual.ps1" https://studio.youtube.com/`. Substitute the requested service URL. Pause browser tools until Kleiton closes the manual window, then list pages to reconnect and verify access.
+- For manual sign-in on Windows, locate `manual.ps1` beside the configured Chrome launcher and verify the service URL. Check for unsaved work before restarting dedicated Chrome. Pause browser tools until Kleiton closes the manual window, then list tabs and verify access.
 - Use T3 browser preview when I explicitly request it.
 - After two failures on the same browser step, report the error briefly and switch to another permitted tool. If the specific browser matters, preserve that constraint.
 
@@ -45,7 +41,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 # Windows and WSL
 
-- Check which shell and filesystem own the task. Keep each operation in one shell when possible. From PowerShell, use `wsl.exe -d Ubuntu --` for Linux commands and translate paths at the boundary.
+- Check which shell and filesystem own the task. Keep each operation in one shell when possible. From PowerShell, identify the relevant distro with `wsl.exe --list --verbose`, use `wsl.exe -d <distro> --` and translate paths with `wslpath`.
 - In PowerShell, resolve launchers with `Get-Command`. Prefer running package scripts directly through the tool's background mode. For `Start-Process`, choose a compatible executable and use `-ErrorAction Stop`. Check `$LASTEXITCODE` after native commands before dependent steps.
 
 # Questions are read-only
@@ -64,12 +60,10 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 # Pull Requests
 
-- Make sure titles follow conventions from the repo. They should be simple and easy to understand. Conventional commit styles in projects that use them, i.e. "fix(web): new threads no longer spike CPU".
-- PR descriptions should aim for simplicity. Open with a minimal, clear description of the problem. Follow up with how you solved it.
-- Open a draft PR, not a real one, unless specified.
-- Merge onto latest main before opening. Stale branches conflict and waste a review round.
-- When asked to monitor or babysit a PR, use the `babysit-pr` skill.
-- Dont merge by yourself unless specified. If not specified, report and ask.
+- Follow repository title conventions. Describe the problem briefly, then explain the solution.
+- Check the target repository and remote. For existing PRs use their actual base. For new ones honor the requested or repository-defined target, otherwise query the host's default branch or `git ls-remote --symref <remote> HEAD`. Resolve ambiguity before changing history.
+- Incorporate the latest target before opening a draft PR unless I specify otherwise. Merge the PR only with authorization.
+- Use `babysit-pr` when asked to monitor a PR.
 
 # Special Commands
 

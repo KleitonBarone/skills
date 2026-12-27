@@ -16,12 +16,12 @@ Adapted from [EftikharAzim/youtube-to-skill](https://github.com/EftikharAzim/you
 
 ## Tools and environment
 
-Use the available terminal tools to run these Python scripts and `view_image` to inspect the extracted images. Scripts are relative to this skill's directory. This installation is at `C:\Users\admin\.agents\skills\youtube-to-skill`.
+Use the available terminal tools to run these Python scripts and `view_image` to inspect the extracted images. Scripts are relative to this skill's directory. Set `$skillFile` to the resolved path of this SKILL.md.
 
 Requires Python, yt-dlp, FFmpeg, ffprobe, and a supported JavaScript runtime. The scripts discover newly installed Windows tools from the user PATH and handle UTF-8. Deno is used when available; Node is enabled otherwise. They ignore unrelated global yt-dlp configuration.
 
 ```powershell
-$skillRoot = 'C:\Users\admin\.agents\skills\youtube-to-skill'
+$skillRoot = Split-Path -Parent (Resolve-Path -LiteralPath $skillFile).Path
 python "$skillRoot\scripts\fetch_transcript.py" --check
 python "$skillRoot\scripts\extract_frames.py" --check
 ```

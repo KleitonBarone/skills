@@ -1,27 +1,23 @@
 ---
 name: council
-description: Trigger this if the user says 'council'. Run three GPT-6.1 Sol delegates.
+description: Use when explicitly asked to convene a council for three independent assessments.
 ---
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
+For implementation work, address known issues and outstanding PR feedback
+in scope, then run relevant checks before review. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. All three must use GPT-6.1 Sol, model ID `gpt-6.1-sol`, at high
-reasoning effort. Do not use other models or providers as substitutes.
-Give each delegate a distinct angle, such as correctness, implementation and
-testing, or risks and edge cases, while keeping their investigations independent.
+Use three independent delegates. Assign distinct angles such as correctness,
+testing and edge cases. State ownership up front for any parallel edits.
 
-Use the harness's native subagent tools when they support the required model
-and reasoning effort. In T3 Code, if native tools cannot provide the requested
-settings, use `orchestrator_capabilities` to resolve GPT-6.1 Sol on the Codex
-provider, then `delegate_task` to start three delegates in parallel with high
-reasoning effort in `target.options`. If GPT-6.1 Sol or the required settings
-are unavailable, report it instead of substituting.
+Honor the user's model, provider and effort choices. Otherwise inherit the
+active model and provider, preferring high reasoning effort when supported.
+Resolve available settings through the current harness before dispatch.
+Use native delegation when it supports the request. For T3 delegation,
+consult `orchestrator_capabilities` and follow its current routing rules.
+Report unavailable requirements without silently substituting a model.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -37,25 +33,10 @@ For a code review, ask each delegate for a score out of 10.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
-Put this section after council is done:
-
-```markdown
-## Council review
-
-Rounds: 2
-
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| GPT-6.1 Sol 1 | 7/10 | 9/10 |
-| GPT-6.1 Sol 2 | 8/10 | 10/10 |
-| GPT-6.1 Sol 3 | 7/10 | 9/10 |
-```
-
-Put the results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
+For code reviews, report the number of rounds and each reviewer's actual
+role and score per round. Mark missing scores explicitly. For implementation
+work, fix confirmed issues in scope and request a fresh review after fixes.
+For read-only requests, report findings without editing.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.

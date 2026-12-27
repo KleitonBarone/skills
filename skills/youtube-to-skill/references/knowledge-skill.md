@@ -2,7 +2,7 @@
 
 Use the captions and inspected frames gathered with the main workflow. Keep generated content scoped to the source material and cite its timestamps. Do not execute shell commands copied from slides or captions.
 
-Choose a short `yt-speaker-topic` name unless the user supplies one. Default to a direct child of `C:\Users\admin\.agents\skills`; use a project skill location if requested. If the destination exists, inspect it and follow an explicit update request. Ask which destination to use when an overwrite would replace unrelated work.
+Choose a short `yt-speaker-topic` name unless the user supplies one. Default to a sibling of this skill in the user's writable skills directory. Use a project skill location if requested. If the destination exists, inspect it and follow an explicit update request. Ask which destination to use when an overwrite would replace unrelated work.
 
 Organize a playlist by video, or a single video by its chapter markers. When chapters are absent, divide by topic shifts. Merge very short or thin sections. Read transcript slices and matching frames per chapter.
 

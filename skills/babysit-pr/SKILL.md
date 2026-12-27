@@ -5,21 +5,23 @@ description: "Use when asked to monitor, watch, or babysit a pull request throug
 
 # Babysit PR
 
-The repos we work in may have various AI review bots. They're helpful, even if they are not always right.
+Use the host's PR monitoring tools when available. Otherwise check for updates
+at reasonable intervals while monitoring is requested.
 
-If your harness offers tools to monitor a PR, use them so you can respond when comments arrive. Otherwise, poll the PR for new comments and checks.
+Track required checks against the current head commit. Revisit unresolved
+threads across pushes, even if comments predate the latest push. Check each
+claim against current code. Distinguish fixed or obsolete issues from open
+ones, and infrastructure failures from code failures.
 
-Only act on checks and comments newer than the latest push. Verify every bot finding against the source before changing code. Fix real findings and CI failures, distinguish repository failures from infrastructure flakes, and reply with a written reason when dismissing false positives.
+Track the PR's actual base repository and branch. Recheck them after a
+retarget. Synchronize when necessary and authorized, then verify the new head.
+If an overlapping PR makes this one obsolete, stop monitoring, report it to the user, and ask before closing the PR unless closure was explicitly authorized.
 
-Keep an eye on changes to `main' and merge back when needed. If an overlapping PR makes this one obsolete, stop monitoring, report it to the user, and ask before closing the PR unless closure was explicitly authorized.
+Fix confirmed issues and CI failures in scope. When authorized, explain
+dismissed bot feedback and resolve the thread. Ask before replying to humans
+unless the user already delegated those replies.
 
-If a review bot leaves feedback you believe is not worth addressing, reply and
-resolve the comment.
-
-Screenshots and videos help as well.
-
-Do not let review feedback expand the PR beyond the user's original goal. Address real shortcomings, but avoid scope creep.
-
-If nothing has changed, stay quiet rather than posting filler comments. Stop when the review bots and required checks are green on the latest commit. Merge only when the user explicitly requested it; otherwise report that the PR is ready.
-
-Don't answer to human review comments unless the user explicitly asked you to. Instead, gather context and ask for the my input.
+Stay quiet while nothing changes. Finish only after confirming required
+checks, outstanding feedback and review gates on the latest head. Follow any
+authorized merge and deployment through the requested completion gates.
+Report blockers or readiness when further action needs authorization.

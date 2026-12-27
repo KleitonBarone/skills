@@ -77,7 +77,7 @@ Verify findings against the source, resolve confirmed blockers, rerun affected c
 
 ## Close the Git delivery loop
 
-For a PR workflow, plan the complete sequence: synchronize with the latest target, make the scoped commits, push, open a draft PR, run checks and complete planned reviews on its latest head, handle confirmed findings and recheck fixes, mark it ready, and merge when authorized and its gates pass. Respect repository review rules and available host monitoring. Honor a user-selected direct-main workflow instead of forcing PRs.
+For a PR workflow, plan the complete sequence: synchronize with the latest target, make the scoped commits, push, open a draft PR, run checks and complete planned reviews on its latest head, handle confirmed findings and recheck fixes, mark it ready, and merge when authorized and its gates pass. Respect repository review rules and available host monitoring. Honor an explicitly requested direct push to the selected branch.
 
 When actual merging is in scope, opening a PR or enabling auto-merge is insufficient. Verify the host reports it merged and the target contains the resulting merge or squash commit. Plan appropriate verification of the resulting target SHA. Deployment is a separate step with its own scope and authorization.
 

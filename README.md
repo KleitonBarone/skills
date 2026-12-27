@@ -7,11 +7,21 @@ Personal repository for global agent skills and instructions.
 - `skills/` contains global agent skills. Each skill lives in its own directory and includes a required `SKILL.md` file.
 - `AGENTS.md` is the versioned source for global instructions.
 
-## Local paths
+## Shared instructions
 
-This repository is cloned at `C:\Users\<user>\.agents`.
+Locate this checkout with `git rev-parse --show-toplevel`. Point the active
+Codex home’s `AGENTS.md` link and Claude’s `CLAUDE.md` import at the same
+[global instructions](AGENTS.md). Verify both resolve to this checkout.
+Use the client's skills location to expose the [skills directory](skills/).
+Keep personal memory, deployment state and local settings outside Git.
 
-Agents discovers global skills from `C:\Users\<user>\.agents\skills`. The versioned `AGENTS.md` in this repository is the intended target for the local `C:\Users\admin\.codex\AGENTS.md` symbolic link (or another dot file if not using codex, or multiple if using multiple). 
+## Maintenance
+
+Run `python check.py` from the repository root to validate the global skill
+references, skill metadata, local links and runtime assumptions. The same
+check runs on pushes and pull requests. Use `python check.py --local` on
+the workstation to also check tool availability and shared instruction
+paths. It reads local settings without running installers or contacting services.
 
 ## Updating skills
 

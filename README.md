@@ -22,20 +22,20 @@ Add each real skill under `skills/<skill-name>/` with a required `SKILL.md`.
 The scripts in `browser/` use a dedicated Chrome profile. Install Chrome under Program Files, Node.js 24, PowerShell 7 and pnpm. Run these commands from the repository root in PowerShell. Repeat the copy step after pulling launcher changes.
 
 ```powershell
-pnpm add -g @playwright/cli@0.1.24
-if ($LASTEXITCODE -ne 0) { throw 'Package installation failed' }
 $dir = Join-Path $env:LOCALAPPDATA CodexChrome
 New-Item -ItemType Directory -Force $dir | Out-Null
-Copy-Item browser/chrome.mjs,browser/manual.ps1,browser/attach.ps1 -Destination $dir
-pnpm --dir $dir add --save-exact chrome-devtools-mcp@1.12.0
-if ($LASTEXITCODE -ne 0) { throw 'Chrome DevTools installation failed' }
+Copy-Item browser/chrome.mjs,browser/manual.ps1 -Destination $dir
+pnpm --dir $dir add --save-exact @playwright/mcp@0.0.88 chrome-devtools-mcp@1.12.0
+if ($LASTEXITCODE -ne 0) { throw 'Browser tool installation failed' }
 $server = (Resolve-Path "$dir/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js").Path
 $node = (Get-Command node.exe).Source
+codex mcp add playwright -- $node "$dir/chrome.mjs" playwright
 codex mcp add chrome-devtools -- $node "$dir/chrome.mjs" mcp $server --no-usage-statistics --no-performance-crux
+claude mcp add --scope user playwright -- $node "$dir/chrome.mjs" playwright
+claude mcp add --scope user chrome-devtools -- $node "$dir/chrome.mjs" mcp $server --no-usage-statistics --no-performance-crux
 ```
 
-Restart the client and list pages to launch Chrome. Other MCP clients can use the same executable and arguments after `--`. Sharing global instructions does not configure a client's MCP servers.
+Run the registration commands once for each client you use. Restart the client and list tabs to launch Chrome. Playwright MCP uses `--snapshot-mode none --codegen none` for short responses. Request a snapshot explicitly when needed. Use Chrome DevTools MCP for browser diagnostics.
 
-- Run `& "$dir/attach.ps1" repo-task` from a scratch directory for Playwright. Close your own tab and detach the named session when finished.
 - Save work in dedicated tabs before running `& "$dir/manual.ps1" https://studio.youtube.com/`. Close the manual window after signing in, then list pages to reconnect.
 - Local processes can control signed-in tabs through `127.0.0.1:19327`. Keep the port local and never sync the profile or sign-in state.

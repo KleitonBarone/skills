@@ -26,11 +26,9 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 # Browser tools
 
-- Prefer Chrome DevTools MCP when available for interactive browser work, including navigation, page inspection, screenshots, and development checks. Use it for network and console debugging and performance investigations.
-- Use Playwright CLI and the `playwright-cli` skill for planned browser scripts, repeated automation, and running or debugging Playwright tests. Also use it when Chrome DevTools MCP is unavailable.
-- On Windows, Chrome DevTools MCP starts or reconnects to dedicated Codex Chrome on demand. Use a new page per task, track its page ID and close only your own tabs. After a reconnect, list pages again. Never attach to personal Chrome.
-- For shared sign-ins with Playwright, run `& "$env:LOCALAPPDATA\CodexChrome\attach.ps1" repo-task` from a scratch folder with a unique session name. Reuse `playwright-cli -s=repo-task`, close your task tab and detach when done. Use isolated sessions for clean tests, untrusted content and conflicting account state.
-- Batch known steps in one run-code call. Prefer targeted DOM reads and short results. Use connected integrations or direct public HTTP reads when appropriate. Use desktop controls for native dialogs when needed.
+- Prefer Playwright MCP for navigation, interaction, screenshots and repeated browser workflows. Use Chrome DevTools MCP for network, console, CSS and performance debugging or as a fallback. Run project tests through the repository's own test scripts.
+- Keep responses short. Batch predictable steps, use targeted DOM reads and request snapshots only when needed. Automatic snapshots and code echoes are disabled. Prefer connected integrations or direct public HTTP reads when appropriate. Use desktop controls for native dialogs when needed.
+- On Windows, both servers share dedicated Codex Chrome. Open a task tab, verify the selected tab before acting and close only your own tabs. List tabs again after reconnecting or changing tools. Never attach to personal Chrome. Use isolated browser contexts for clean tests, untrusted content or conflicting accounts.
 - For sign-in, MFA or CAPTCHA, let Kleiton complete the prompt in the dedicated window and verify the result before resuming. Never copy profile data, cookies or credentials between browsers.
 - For manual sign-in on Windows, check for work in the dedicated tabs before restarting that browser with `& "$env:LOCALAPPDATA\CodexChrome\manual.ps1" https://studio.youtube.com/`. Substitute the requested service URL. Pause browser tools until Kleiton closes the manual window, then list pages to reconnect and verify access.
 - Use T3 browser preview when I explicitly request it.

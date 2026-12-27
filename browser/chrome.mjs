@@ -59,9 +59,14 @@ async function ensureChrome() {
   throw Error('Codex Chrome did not become ready within 12 seconds');
 }
 
-if (process.argv[2] === 'mcp') {
+const mode = process.argv[2];
+if (mode === 'mcp' || mode === 'playwright') {
+  const args = mode === 'playwright'
+    ? [join(import.meta.dirname, 'node_modules/@playwright/mcp/cli.js'),
+       '--cdp-endpoint', endpoint, '--snapshot-mode', 'none', '--codegen', 'none']
+    : [...process.argv.slice(3), '--browserUrl=' + endpoint];
   // Forward discovery immediately. Only actual tool calls need a live browser.
-  const server = spawn(process.execPath, [...process.argv.slice(3), '--browserUrl=' + endpoint],
+  const server = spawn(process.execPath, args,
     {stdio:['pipe','inherit','inherit'],windowsHide:true});
   server.on('exit', code => process.exit(code ?? 1));
   const lines = createInterface({input:process.stdin});

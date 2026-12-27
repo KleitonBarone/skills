@@ -16,7 +16,8 @@ These defaults take precedence over the generic examples below.
 - Batch known action sequences in a single `run-code` invocation when possible to avoid starting the CLI for each action.
 - Launch a fresh Chrome session with `playwright-cli -s=<repo>-<task> open <url> --browser=chrome`. Headless, in-memory sessions are the default. Add `--headed` when the user wants to see the browser.
 - Choose a distinct session name for each repository and task, reuse it on every command, and close only that session when finished. Avoid `close-all` and `kill-all`, which can interrupt other work.
-- Launch browsers with `open`. Do not use extension attachment, attach to the user's existing browser, or reuse their personal Chrome profile unless explicitly requested.
+- For persistent sessions on Windows, run `& "$env:LOCALAPPDATA\CodexChrome\attach.ps1" repo-task` from a scratch directory. This starts or reuses dedicated Codex Chrome and creates a task tab. Use a unique name and verify the selected tab before acting. Tabs share account state. Never attach to personal Chrome.
+- For an attached session, use `playwright-cli -s=repo-task tab-close` on your own tab and `playwright-cli -s=repo-task detach` when done. If Chrome closes, detach the stale session and rerun the helper. Check for completed actions before retrying. Keep clean tests isolated with `open` and `close`.
 - Keep snapshots, screenshots, and traces in a task-specific scratch folder or an existing ignored artifact directory. Run commands from that folder to keep generated files out of source control.
 - Keep repository test dependencies local when a project needs a test suite. Global browser automation does not require adding Playwright to the project's dependencies.
 

@@ -5,3 +5,8 @@ Desktop.ini
 
 # Claude Code's built-in skills (lives here via the ~/.claude/skills junction)
 skills/synced/
+skills/.trash/
+
+# Local Chrome state if a launcher runs from the checkout
+/browser/Profile/
+/browser/manual.pid

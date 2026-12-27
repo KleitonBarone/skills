@@ -16,3 +16,26 @@ Agents discovers global skills from `C:\Users\<user>\.agents\skills`. The versio
 ## Updating skills
 
 Add each real skill under `skills/<skill-name>/` with a required `SKILL.md`.
+
+## Shared Chrome on Windows
+
+The scripts in `browser/` use a dedicated Chrome profile. Install Chrome under Program Files, Node.js 24, PowerShell 7 and pnpm. Run these commands from the repository root in PowerShell. Repeat the copy step after pulling launcher changes.
+
+```powershell
+pnpm add -g @playwright/cli@0.1.24
+if ($LASTEXITCODE -ne 0) { throw 'Package installation failed' }
+$dir = Join-Path $env:LOCALAPPDATA CodexChrome
+New-Item -ItemType Directory -Force $dir | Out-Null
+Copy-Item browser/chrome.mjs,browser/manual.ps1,browser/attach.ps1 -Destination $dir
+pnpm --dir $dir add --save-exact chrome-devtools-mcp@1.12.0
+if ($LASTEXITCODE -ne 0) { throw 'Chrome DevTools installation failed' }
+$server = (Resolve-Path "$dir/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js").Path
+$node = (Get-Command node.exe).Source
+codex mcp add chrome-devtools -- $node "$dir/chrome.mjs" mcp $server --no-usage-statistics --no-performance-crux
+```
+
+Restart the client and list pages to launch Chrome. Other MCP clients can use the same executable and arguments after `--`. Sharing global instructions does not configure a client's MCP servers.
+
+- Run `& "$dir/attach.ps1" repo-task` from a scratch directory for Playwright. Close your own tab and detach the named session when finished.
+- Save work in dedicated tabs before running `& "$dir/manual.ps1" https://studio.youtube.com/`. Close the manual window after signing in, then list pages to reconnect.
+- Local processes can control signed-in tabs through `127.0.0.1:19327`. Keep the port local and never sync the profile or sign-in state.
